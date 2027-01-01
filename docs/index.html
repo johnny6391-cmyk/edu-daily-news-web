@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日教育跨界動態早報 | 圖文版</title>
+  <meta name="description" content="每日自動彙整社群網路、出版社、補習班、電子業與教育環境連結的最新頭條與 AI 重點摘要。" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-kicker">DAILY EDUCATION BRIEFING</span>
+          <h1 class="brand-title">每日教育跨界動態早報</h1>
+          <p class="brand-sub">社群網路 × 出版社 × 補習班 × 電子業</p>
+        </div>
+        <div class="date-picker-wrap">
+          <label for="date-select" class="date-label">早報日期</label>
+          <select id="date-select" class="date-select" aria-label="選擇早報日期"></select>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Today's Insight Banner -->
+      <section id="insight-banner" class="insight-banner hidden" aria-live="polite">
+        <div class="insight-tag">💡 今日教育觀察</div>
+        <p id="insight-text" class="insight-text"></p>
+      </section>
+
+      <!-- Topic Filter Bar -->
+      <nav class="filter-bar" aria-label="新聞分類篩選">
+        <button type="button" class="filter-pill active" data-topic="ALL">全部領域</button>
+        <button type="button" class="filter-pill" data-topic="社群網路 × 教育">社群網路</button>
+        <button type="button" class="filter-pill" data-topic="出版社 × 教科書">出版社</button>
+        <button type="button" class="filter-pill" data-topic="補習班 × 升學課綱">補習班</button>
+        <button type="button" class="filter-pill" data-topic="電子業 × 產學育才">電子業</button>
+      </nav>
+
+      <!-- News Cards Grid (Large Image + Text Side-by-Side) -->
+      <section id="news-list" class="news-list" aria-live="polite">
+        <div class="loading-box">正在載入今日圖文早報...</div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>每日台灣時間 08:00 自動更新 ・ 同步推播至 LINE 圖文卡片</p>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

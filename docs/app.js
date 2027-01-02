@@ -5,7 +5,7 @@
   const insightBanner = document.getElementById('insight-banner');
   const insightText = document.getElementById('insight-text');
   const newsList = document.getElementById('news-list');
-  const filterButtons = document.querySelectorAll('.filter-pill');
+  const filterBar = document.getElementById('filter-bar');
 
   let currentData = null;
   let activeTopic = 'ALL';
@@ -25,11 +25,36 @@
       .replace(/"/g, '&quot;');
   }
 
+  function renderFilterBar() {
+    const topics = [];
+    if (currentData && Array.isArray(currentData.articles)) {
+      currentData.articles.forEach((art) => {
+        if (art.topic && !topics.includes(art.topic)) {
+          topics.push(art.topic);
+        }
+      });
+    }
+    if (activeTopic !== 'ALL' && !topics.includes(activeTopic)) {
+      activeTopic = 'ALL';
+    }
+
+    const pills = [
+      `<button type="button" class="filter-pill ${activeTopic === 'ALL' ? 'active' : ''}" data-topic="ALL">全部領域</button>`,
+      ...topics.map(
+        (t) =>
+          `<button type="button" class="filter-pill ${activeTopic === t ? 'active' : ''}" data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+      )
+    ];
+    filterBar.innerHTML = pills.join('');
+  }
+
   function renderArticles() {
     if (!currentData || !Array.isArray(currentData.articles)) {
       newsList.innerHTML = '<div class="empty-box">尚無早報資料，請先於 GitHub Actions 執行一次早報排程。</div>';
       return;
     }
+
+    renderFilterBar();
 
     if (currentData.today_insight) {
       insightText.textContent = currentData.today_insight;
@@ -49,7 +74,7 @@
 
     newsList.innerHTML = filtered
       .map((art) => {
-        const fallbackImg = FALLBACK_COVERS[art.topic] || './assets/cover_tech.png';
+        const fallbackImg = art.cover ? `./assets/${art.cover}` : (FALLBACK_COVERS[art.topic] || './assets/cover_tech.png');
         const imgSrc = art.image_url || fallbackImg;
         return `
           <article class="news-card">
@@ -101,12 +126,11 @@
   }
 
   async function init() {
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeTopic = btn.dataset.topic;
-        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        renderArticles();
-      });
+    filterBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      activeTopic = btn.dataset.topic;
+      renderArticles();
     });
 
     dateSelect.addEventListener('change', (e) => {

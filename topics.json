@@ -24,3 +24,9 @@
     "enabled": true
   }
 ]
+{
+  "name": "雙語教育 × 國際力",
+  "cover": "cover_publisher.png",
+  "query": "(雙語教育 OR 英語教學 OR 國際教育) (台灣 OR 學校 OR 課綱)",
+  "enabled": true
+}

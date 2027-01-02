@@ -19,7 +19,7 @@ from pathlib import Path
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 
-TOPICS = [
+DEFAULT_TOPICS = [
     {
         "name": "社群網路 × 教育",
         "cover": "cover_social.png",
@@ -41,6 +41,39 @@ TOPICS = [
         "query": "(電子業 OR 半導體 OR 科技業 OR 產學合作 OR AI教育) (教育 OR 人才培育)",
     },
 ]
+
+
+def load_topics() -> list[dict]:
+    """從 topics.json 讀取管理者設定的標籤與關鍵字；若格式異常則回退預設清單。"""
+    config_path = Path("topics.json")
+    if not config_path.exists():
+        return DEFAULT_TOPICS
+    try:
+        raw = json.loads(config_path.read_text(encoding="utf-8"))
+        if not isinstance(raw, list):
+            return DEFAULT_TOPICS
+        loaded = []
+        for item in raw:
+            if not isinstance(item, dict):
+                continue
+            if item.get("enabled", True) is False:
+                continue
+            name = str(item.get("name") or "").strip()
+            query = str(item.get("query") or "").strip()
+            if not name or not query:
+                continue
+            loaded.append(
+                {
+                    "name": name,
+                    "cover": str(item.get("cover") or "cover_tech.png").strip(),
+                    "query": query,
+                }
+            )
+        return loaded if loaded else DEFAULT_TOPICS
+    except Exception as exc:
+        print(f"[WARN] 讀取 topics.json 失敗，改用預設標籤: {exc}", file=sys.stderr)
+        return DEFAULT_TOPICS
+
 
 GOOGLE_NEWS_RSS = (
     "https://news.google.com/rss/search?q={query}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
@@ -147,12 +180,14 @@ def fetch_topic_news(topic: dict, web_base_url: str, max_items: int = 3) -> list
 
 
 def collect_all_news(web_base_url: str) -> list[dict]:
+    topics = load_topics()
+    per_topic = 1 if len(topics) >= 6 else 2
     all_articles = []
-    for idx, t in enumerate(TOPICS):
+    for idx, t in enumerate(topics):
         if idx > 0:
             time.sleep(1.5)
         try:
-            all_articles.extend(fetch_topic_news(t, web_base_url, max_items=2))
+            all_articles.extend(fetch_topic_news(t, web_base_url, max_items=per_topic))
         except Exception as exc:
             print(f"[WARN] 抓取 {t['name']} 失敗: {exc}", file=sys.stderr)
     return all_articles
@@ -351,8 +386,8 @@ def build_line_flex_carousel(report: dict, web_base_url: str) -> dict:
         }
     bubbles.append(intro_bubble)
 
-    # 2. 各則新聞大圖輪播卡片（最多取 8 則，加上封面共 9 張）
-    for art in report["articles"][:8]:
+    # 2. 各則新聞大圖輪播卡片（LINE 輪播上限 12 張，扣掉封面最多放 11 則）
+    for art in report["articles"][:11]:
         bubble = {
             "type": "bubble",
             "size": "mega",

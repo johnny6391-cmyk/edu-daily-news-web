@@ -1,0 +1,26 @@
+[
+  {
+    "name": "社群網路 × 教育",
+    "cover": "cover_social.png",
+    "query": "(社群媒體 OR 社群平台 OR 兒少上網 OR 媒體素養 OR Threads OR TikTok) (教育 OR 校園 OR 青少年)",
+    "enabled": true
+  },
+  {
+    "name": "出版社 × 教科書",
+    "cover": "cover_publisher.png",
+    "query": "(出版社 OR 教科書 OR 數位教材 OR 翰林 OR 康軒 OR 南一 OR 奇鼎) (教育 OR 課綱 OR AI)",
+    "enabled": true
+  },
+  {
+    "name": "補習班 × 升學課綱",
+    "cover": "cover_cram.png",
+    "query": "(補習班 OR 補教 OR 108課綱 OR 雙語教育 OR 台語 OR 閩南語) (教育 OR AI OR 政策)",
+    "enabled": true
+  },
+  {
+    "name": "電子業 × 產學育才",
+    "cover": "cover_tech.png",
+    "query": "(電子業 OR 半導體 OR 科技業 OR 產學合作 OR AI教育) (教育 OR 人才培育)",
+    "enabled": true
+  }
+]
